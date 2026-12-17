@@ -17,6 +17,9 @@ include Makefile.common
 
 STATICCHECK_IGNORE =
 
+# Disable -race: k-sone/snmpgo TrapServer (test receiver) races on SNMPv3 usm state
+test-flags :=
+
 DOCKER_IMAGE_NAME  := snmp-notifier
 
 ifdef DEBUG

@@ -1,4 +1,4 @@
-// Copyright 2026 Maxime Wojtczak
+// Copyright The SNMP Notifier Authors
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -54,7 +54,7 @@ func TestSimpleV2Trap(t *testing.T) {
 	expectTraps(t, "test_mixed_bucket.json",
 		"test_mixed_traps.json",
 		Configuration{
-			SNMPDestination:            []string{fmt.Sprintf("127.0.0.1:%d", *port)},
+			SNMPDestination:            []string{fmt.Sprintf("[::1]:%d", *port)},
 			SNMPRetries:                1,
 			SNMPVersion:                "V2c",
 			SNMPTimeout:                5 * time.Second,
@@ -84,7 +84,7 @@ func TestV2TrapWithUserObject(t *testing.T) {
 	expectTraps(t, "test_mixed_bucket_user_objects.json",
 		"test_mixed_traps_user_objects.json",
 		Configuration{
-			SNMPDestination:            []string{fmt.Sprintf("127.0.0.1:%d", *port)},
+			SNMPDestination:            []string{fmt.Sprintf("[::1]:%d", *port)},
 			SNMPRetries:                1,
 			SNMPVersion:                "V2c",
 			SNMPTimeout:                5 * time.Second,
@@ -120,7 +120,7 @@ func TestV2TrapWithCustomOID(t *testing.T) {
 		"test_mixed_bucket.json",
 		"test_mixed_traps_custom_base_oid.json",
 		Configuration{
-			SNMPDestination:            []string{fmt.Sprintf("127.0.0.1:%d", *port)},
+			SNMPDestination:            []string{fmt.Sprintf("[::1]:%d", *port)},
 			SNMPRetries:                1,
 			SNMPVersion:                "V2c",
 			SNMPTimeout:                5 * time.Second,
@@ -151,7 +151,7 @@ func TestSimpleV3Trap(t *testing.T) {
 		"test_mixed_bucket.json",
 		"test_mixed_traps.json",
 		Configuration{
-			SNMPDestination:            []string{fmt.Sprintf("127.0.0.1:%d", *port)},
+			SNMPDestination:            []string{fmt.Sprintf("[::1]:%d", *port)},
 			SNMPRetries:                1,
 			SNMPVersion:                "V3",
 			SNMPTimeout:                5 * time.Second,
@@ -182,7 +182,7 @@ func TestV2TrapWithInvalidDescriptionTemplate(t *testing.T) {
 	expectErrorOnSending(t,
 		"test_mixed_bucket.json",
 		Configuration{
-			SNMPDestination:            []string{fmt.Sprintf("127.0.0.1:%d", *port)},
+			SNMPDestination:            []string{fmt.Sprintf("[::1]:%d", *port)},
 			SNMPRetries:                1,
 			SNMPVersion:                "V2c",
 			SNMPTimeout:                5 * time.Second,
@@ -212,7 +212,7 @@ func TestV3TrapWithAuthenticationError(t *testing.T) {
 	expectErrorOnSending(t,
 		"test_mixed_bucket.json",
 		Configuration{
-			SNMPDestination:            []string{fmt.Sprintf("127.0.0.1:%d", *port)},
+			SNMPDestination:            []string{fmt.Sprintf("[::1]:%d", *port)},
 			SNMPRetries:                1,
 			SNMPVersion:                "V3",
 			SNMPTimeout:                5 * time.Second,
