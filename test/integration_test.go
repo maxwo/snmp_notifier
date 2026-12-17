@@ -1,4 +1,4 @@
-// Copyright 2026 Maxime Wojtczak
+// Copyright The SNMP Notifier Authors
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -78,7 +78,7 @@ func sendTrapV2(t *testing.T, port int32, text string) {
 
 	snmp, err := snmpgo.NewSNMP(snmpgo.SNMPArguments{
 		Version:   snmpgo.V2c,
-		Address:   fmt.Sprintf("127.0.0.1:%d", port),
+		Address:   fmt.Sprintf("[::1]:%d", port),
 		Retries:   1,
 		Community: "public",
 	})
@@ -113,7 +113,7 @@ func sendTrapV3(t *testing.T, port int32, text string) {
 
 	snmp, err := snmpgo.NewSNMP(snmpgo.SNMPArguments{
 		Version:          snmpgo.V3,
-		Address:          fmt.Sprintf("127.0.0.1:%d", port),
+		Address:          fmt.Sprintf("[::1]:%d", port),
 		Retries:          1,
 		SecurityLevel:    snmpgo.AuthPriv,
 		UserName:         "v3_username",

@@ -1,4 +1,4 @@
-// Copyright 2026 Maxime Wojtczak
+// Copyright The SNMP Notifier Authors
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -51,7 +51,7 @@ func TestDefaultConfiguration(t *testing.T) {
 			},
 			trapsender.Configuration{
 				SNMPVersion:     "V2c",
-				SNMPDestination: []string{"127.0.0.1:162"},
+				SNMPDestination: []string{"[::1]:162"},
 				SNMPRetries:     1,
 				SNMPTimeout:     5 * time.Second,
 				SNMPCommunity:   "public",
@@ -84,7 +84,7 @@ func TestSimpleConfiguration(t *testing.T) {
 			},
 			trapsender.Configuration{
 				SNMPVersion:     "V2c",
-				SNMPDestination: []string{"127.0.0.1:162"},
+				SNMPDestination: []string{"[::1]:162"},
 				SNMPRetries:     1,
 				SNMPTimeout:     10 * time.Second,
 				SNMPCommunity:   "public",
@@ -278,7 +278,7 @@ func TestConfigurationWithDifferentResolvedTrapOIDConfiguration(t *testing.T) {
 			},
 			trapsender.Configuration{
 				SNMPVersion:     "V2c",
-				SNMPDestination: []string{"127.0.0.1:162"},
+				SNMPDestination: []string{"[::1]:162"},
 				SNMPRetries:     1,
 				SNMPTimeout:     5 * time.Second,
 				SNMPCommunity:   "public",
@@ -314,7 +314,7 @@ func TestConfigurationWithDifferentResolvedTrapLabelOIDConfiguration(t *testing.
 			},
 			trapsender.Configuration{
 				SNMPVersion:     "V2c",
-				SNMPDestination: []string{"127.0.0.1:162"},
+				SNMPDestination: []string{"[::1]:162"},
 				SNMPRetries:     1,
 				SNMPTimeout:     5 * time.Second,
 				SNMPCommunity:   "public",

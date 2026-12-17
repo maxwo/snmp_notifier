@@ -1,4 +1,4 @@
-// Copyright 2026 Maxime Wojtczak
+// Copyright The SNMP Notifier Authors
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -34,7 +34,7 @@ func (trapListener *testTrapListener) OnTRAP(trap *snmpgo.TrapRequest) {
 // LaunchTrapReceiver provides a SNMP server for testing purposes
 func LaunchTrapReceiver() (*int32, *snmpgo.TrapServer, chan *snmpgo.TrapRequest, error) {
 	port := 10000 + rand.Int32()%10000
-	address := fmt.Sprintf("127.0.0.1:%d", port)
+	address := fmt.Sprintf("[::1]:%d", port)
 	trapServer, err := snmpgo.NewTrapServer(snmpgo.ServerArguments{
 		LocalAddr: address,
 	})

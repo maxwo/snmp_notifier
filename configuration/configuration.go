@@ -1,4 +1,4 @@
-// Copyright 2026 Maxime Wojtczak
+// Copyright The SNMP Notifier Authors
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -65,7 +65,7 @@ func ParseConfiguration(args []string) (*SNMPNotifierConfiguration, *slog.Logger
 
 		// SNMP configuration
 		snmpVersion     = application.Flag("snmp.version", "SNMP version. V2c and V3 are currently supported.").Default("V2c").HintOptions("V2c", "V3").Enum("V2c", "V3")
-		snmpDestination = application.Flag("snmp.destination", "SNMP trap server destination.").Default("127.0.0.1:162").TCPList()
+		snmpDestination = application.Flag("snmp.destination", "SNMP trap server destination.").Default("[::1]:162").TCPList()
 		snmpRetries     = application.Flag("snmp.retries", "SNMP number of retries").Default("1").Uint()
 		snmpTimeout     = application.Flag("snmp.timeout", "SNMP timeout duration").Default("5s").Duration()
 

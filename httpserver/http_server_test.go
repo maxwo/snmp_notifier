@@ -1,4 +1,4 @@
-// Copyright 2026 Maxime Wojtczak
+// Copyright The SNMP Notifier Authors
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -77,7 +77,7 @@ func TestBadAlertNotification(t *testing.T) {
 }
 
 func TestBadSNMPDestination(t *testing.T) {
-	expectHTTPStatus(t, 123, "POST", "/alerts", "test_mixed_alerts.json", 502)
+	expectHTTPStatus(t, 99999, "POST", "/alerts", "test_mixed_alerts.json", 502)
 }
 
 func TestMalformedOIDLabel(t *testing.T) {
@@ -124,7 +124,7 @@ func expectHTTPStatus(t *testing.T, snmpDestinationPort int32, verb string, uri 
 	}
 	alertsReader := bytes.NewReader(alertsByteData)
 
-	url := fmt.Sprintf("http://127.0.0.1:%d%s", notifierPort, uri)
+	url := fmt.Sprintf("http://[::1]:%d%s", notifierPort, uri)
 	req, err := http.NewRequest(verb, url, alertsReader)
 	if err != nil {
 		t.Fatal("Error while building request:", err)
@@ -151,7 +151,7 @@ func expectHTTPStatus(t *testing.T, snmpDestinationPort int32, verb string, uri 
 func launchHTTPServer(t *testing.T, port int32) (*HTTPServer, int) {
 	notfierRandomPort := 10000 + rand.Intn(10000)
 
-	snmpDestination := fmt.Sprintf("127.0.0.1:%d", port)
+	snmpDestination := fmt.Sprintf("[::1]:%d", port)
 	notifierAddress := fmt.Sprintf(":%d", notfierRandomPort)
 
 	alertParserConfiguration := alertparser.Configuration{
