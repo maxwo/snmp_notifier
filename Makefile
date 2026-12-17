@@ -21,6 +21,7 @@ STATICCHECK_IGNORE =
 test-flags :=
 
 DOCKER_IMAGE_NAME  := snmp-notifier
+DOCKER_REPO        := maxwo
 
 ifdef DEBUG
 	bindata_flags = -debug
